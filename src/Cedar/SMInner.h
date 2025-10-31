@@ -103,70 +103,70 @@
 // The internal header of SM.c
 
 // Constants
-#define	SM_REG_KEY			"Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager"
-#define	SM_CERT_REG_KEY		"Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Cert Tool"
-#define	SM_SETTING_REG_KEY	"Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Settings"
-#define	SM_LASTHUB_REG_KEY	"Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Last HUB Name"
-#define	SM_HIDE_CERT_UPDATE_MSG_KEY	"Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Hide Cert Update Msg"
+#define    SM_REG_KEY            "Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager"
+#define    SM_CERT_REG_KEY        "Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Cert Tool"
+#define    SM_SETTING_REG_KEY    "Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Settings"
+#define    SM_LASTHUB_REG_KEY    "Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Last HUB Name"
+#define    SM_HIDE_CERT_UPDATE_MSG_KEY    "Software\\SoftEther Corporation\\PacketiX VPN\\Server Manager\\Hide Cert Update Msg"
 
-#define	NAME_OF_VPN_SERVER_MANAGER	"vpnsmgr"
-#define	NAME_OF_VPN_SERVER_TARGET	"vpnserver@%s"
-#define	NAME_OF_VPN_BRIDGE_TARGET	"vpnbridge@%s"
+#define    NAME_OF_VPN_SERVER_MANAGER    "vpnsmgr"
+#define    NAME_OF_VPN_SERVER_TARGET    "vpnserver@%s"
+#define    NAME_OF_VPN_BRIDGE_TARGET    "vpnbridge@%s"
 
 // Constants (Old value)
-#define	SM_SETTING_REG_KEY_OLD	"Software\\SoftEther Corporation\\SoftEther VPN 2.0\\Server Manager\\Settings"
+#define    SM_SETTING_REG_KEY_OLD    "Software\\SoftEther Corporation\\SoftEther VPN 2.0\\Server Manager\\Settings"
 
 // Connection setting
 typedef struct SETTING
 {
-	wchar_t Title[MAX_SIZE];	// Setting Name
-	bool ServerAdminMode;		// Server management mode
-	char HubName[MAX_HUBNAME_LEN + 1];	// HUB name
-	UCHAR HashedPassword[SHA1_SIZE];	// Password
-	CLIENT_OPTION ClientOption;	// Client Option
-	UCHAR Reserved[10240 - sizeof(bool) * 8 - SHA1_SIZE];	// Reserved area
+    wchar_t Title[MAX_SIZE];    // Setting Name
+    bool ServerAdminMode;        // Server management mode
+    char HubName[MAX_HUBNAME_LEN + 1];    // HUB name
+    UCHAR HashedPassword[SHA1_SIZE];    // Password
+    CLIENT_OPTION ClientOption;    // Client Option
+    UCHAR Reserved[10240 - sizeof(bool) * 8 - SHA1_SIZE];    // Reserved area
 } SETTING;
 
 // Structure declaration
 typedef struct SM
 {
-	CEDAR *Cedar;				// Cedar
-	LIST *SettingList;			// Setting List
-	SETTING *TempSetting;		// Temporaly setting
-	HWND hParentWnd;			// Parent window handle
-	WINUI_UPDATE *Update;		// Updater
+    CEDAR *Cedar;                // Cedar
+    LIST *SettingList;            // Setting List
+    SETTING *TempSetting;        // Temporaly setting
+    HWND hParentWnd;            // Parent window handle
+    WINUI_UPDATE *Update;        // Updater
 } SM;
 
 // Edit connection settings
 typedef struct SM_EDIT_SETTING
 {
-	bool EditMode;				// Edit mode
-	SETTING *OldSetting;		// Pointer to the previous settings
-	SETTING *Setting;			// Pointer to the configuration
-	bool Inited;				// Initialized flag
+    bool EditMode;                // Edit mode
+    SETTING *OldSetting;        // Pointer to the previous settings
+    SETTING *Setting;            // Pointer to the configuration
+    bool Inited;                // Initialized flag
 } SM_EDIT_SETTING;
 
 // Server management dialog
 typedef struct SM_SERVER
 {
-	RPC *Rpc;					// RPC
-	char ServerName[MAX_HOST_NAME_LEN + 1];	// Server name
-	wchar_t Title[MAX_SIZE];	// Title
-	bool ServerAdminMode;		// Server management mode
-	char HubName[MAX_HUBNAME_LEN + 1];	// HUB name
-	UINT ServerType;			// Type of server
-	bool Bridge;				// VPN Bridge product
-	UINT PolicyVer;				// Policy version
-	RPC_SERVER_STATUS ServerStatus;	// Server status
-	RPC_SERVER_INFO ServerInfo;		// Server Information
-	CAPSLIST *CapsList;			// Caps list
-	SETTING *CurrentSetting;	// The current connection settings
-	wchar_t *AdminMsg;			// Message for Administrators
-	bool IPsecMessageDisplayed;	// Whether to have already displayed a message about IPsec
-	bool VgsMessageDisplayed;	// Whether to have already displayed a message about VGS
-	WINUI_UPDATE *Update;		// Update notification
-	bool IsInClient;			// Within VPN Client mode
-	bool LicenseWarnFlag;
+    RPC *Rpc;                    // RPC
+    char ServerName[MAX_HOST_NAME_LEN + 1];    // Server name
+    wchar_t Title[MAX_SIZE];    // Title
+    bool ServerAdminMode;        // Server management mode
+    char HubName[MAX_HUBNAME_LEN + 1];    // HUB name
+    UINT ServerType;            // Type of server
+    bool Bridge;                // VPN Bridge product
+    UINT PolicyVer;                // Policy version
+    RPC_SERVER_STATUS ServerStatus;    // Server status
+    RPC_SERVER_INFO ServerInfo;        // Server Information
+    CAPSLIST *CapsList;            // Caps list
+    SETTING *CurrentSetting;    // The current connection settings
+    wchar_t *AdminMsg;            // Message for Administrators
+    bool IPsecMessageDisplayed;    // Whether to have already displayed a message about IPsec
+    bool VgsMessageDisplayed;    // Whether to have already displayed a message about VGS
+    WINUI_UPDATE *Update;        // Update notification
+    bool IsInClient;            // Within VPN Client mode
+    bool LicenseWarnFlag;
 } SM_SERVER;
 
 typedef void (SM_STATUS_INIT_PROC)(HWND hWnd, SM_SERVER *p, void *param);
@@ -175,289 +175,289 @@ typedef bool (SM_STATUS_REFRESH_PROC)(HWND hWnd, SM_SERVER *p, void *param);
 // Information display dialog
 typedef struct SM_STATUS
 {
-	SM_SERVER *p;				// Pointer to the P
-	void *Param;				// Parameter
-	UINT Icon;					// Icon
-	wchar_t *Caption;			// Title
-	bool show_refresh_button;	// Show Updates button
-	bool NoImage;				// No image
-	SM_STATUS_INIT_PROC *InitProc;
-	SM_STATUS_REFRESH_PROC *RefreshProc;
+    SM_SERVER *p;                // Pointer to the P
+    void *Param;                // Parameter
+    UINT Icon;                    // Icon
+    wchar_t *Caption;            // Title
+    bool show_refresh_button;    // Show Updates button
+    bool NoImage;                // No image
+    SM_STATUS_INIT_PROC *InitProc;
+    SM_STATUS_REFRESH_PROC *RefreshProc;
 } SM_STATUS;
 
 // Virtual HUB edit dialog
 typedef struct SM_EDIT_HUB
 {
-	SM_SERVER *p;				// P
-	bool EditMode;				// Edit mode
-	char HubName[MAX_HUBNAME_LEN + 1];	// HUB name
+    SM_SERVER *p;                // P
+    bool EditMode;                // Edit mode
+    char HubName[MAX_HUBNAME_LEN + 1];    // HUB name
 } SM_EDIT_HUB;
 
 // SSL related
 typedef struct SM_SSL
 {
-	SM_SERVER *p;				// P
-	X *Cert;					// Certificate
-	K *Key;						// Secret key
-	bool SetCertAndKey;			// Set the key
+    SM_SERVER *p;                // P
+    X *Cert;                    // Certificate
+    K *Key;                        // Secret key
+    bool SetCertAndKey;            // Set the key
 } SM_SSL;
 
 // Save the certificate
 typedef struct SM_SAVE_KEY_PAIR
 {
-	X *Cert;					// Certificate
-	K *Key;						// Secret key
-	char *Pass;					// Passphrase
+    X *Cert;                    // Certificate
+    K *Key;                        // Secret key
+    char *Pass;                    // Passphrase
 } SM_SAVE_KEY_PAIR;
 
 // Connection information
 typedef struct SM_CONNECTION_INFO
 {
-	SM_SERVER *p;				// P
-	char *ConnectionName;		// Connection name
+    SM_SERVER *p;                // P
+    char *ConnectionName;        // Connection name
 } SM_CONNECTION_INFO;
 
 // Management of HUB
 typedef struct SM_HUB
 {
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	char *HubName;				// HUB name
-	char CurrentPushRouteStr[MAX_DHCP_CLASSLESS_ROUTE_TABLE_STR_SIZE];	// Current editing push routing table string
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    char *HubName;                // HUB name
+    char CurrentPushRouteStr[MAX_DHCP_CLASSLESS_ROUTE_TABLE_STR_SIZE];    // Current editing push routing table string
 } SM_HUB;
 
 // Show the User list
 typedef struct SM_USER
 {
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	char *GroupName;			// Filter by group name
-	bool SelectMode;			// Selection mode
-	char *SelectedName;			// User name of the selected
-	bool AllowGroup;			// Allow selection of group
-	bool CreateNow;				// Create a user immediately
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    char *GroupName;            // Filter by group name
+    bool SelectMode;            // Selection mode
+    char *SelectedName;            // User name of the selected
+    bool AllowGroup;            // Allow selection of group
+    bool CreateNow;                // Create a user immediately
 } SM_USER;
 
 // Edit the User
 typedef struct SM_EDIT_USER
 {
-	bool Inited;				// Initialized flag
-	bool EditMode;				// Edit mode
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	RPC_SET_USER SetUser;		// Configure the User
+    bool Inited;                // Initialized flag
+    bool EditMode;                // Edit mode
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    RPC_SET_USER SetUser;        // Configure the User
 } SM_EDIT_USER;
 
 // User information
 typedef struct SM_USER_INFO
 {
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	char *Username;				// Username
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    char *Username;                // Username
 } SM_USER_INFO;
 
 // Policy
 typedef struct SM_POLICY
 {
-	bool Inited;				// Initialize
-	POLICY *Policy;				// Policy
-	wchar_t *Caption;			// Title
-	bool CascadeMode;			// Cascade mode
-	UINT Ver;					// Version
+    bool Inited;                // Initialize
+    POLICY *Policy;                // Policy
+    wchar_t *Caption;            // Title
+    bool CascadeMode;            // Cascade mode
+    UINT Ver;                    // Version
 } SM_POLICY;
 
 // Show the Group list
 typedef struct SM_GROUP
 {
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	bool SelectMode;			// Selection mode
-	char *SelectedGroupName;	// Group name of the selected
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    bool SelectMode;            // Selection mode
+    char *SelectedGroupName;    // Group name of the selected
 } SM_GROUP;
 
 // Edit the Group
 typedef struct SM_EDIT_GROUP
 {
-	bool Inited;				// Initialization flag
-	bool EditMode;				// Edit mode
-	SM_SERVER *p;				// P
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	RPC_SET_GROUP SetGroup;		// Group Settings
+    bool Inited;                // Initialization flag
+    bool EditMode;                // Edit mode
+    SM_SERVER *p;                // P
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    RPC_SET_GROUP SetGroup;        // Group Settings
 } SM_EDIT_GROUP;
 
 // Access list
 typedef struct SM_ACCESS_LIST
 {
-	RPC *Rpc;					// RPC
-	SM_HUB *Hub;				// HUB
-	LIST *AccessList;			// Access list
+    RPC *Rpc;                    // RPC
+    SM_HUB *Hub;                // HUB
+    LIST *AccessList;            // Access list
 } SM_ACCESS_LIST;
 
 // Edit the access list
 typedef struct SM_EDIT_ACCESS
 {
-	SM_HUB *Hub;				// HUB
-	bool Inited;				// Initialization flag
-	bool EditMode;				// Edit mode
-	SM_ACCESS_LIST *AccessList;	// Access list
-	ACCESS *Access;				// Access list item
+    SM_HUB *Hub;                // HUB
+    bool Inited;                // Initialization flag
+    bool EditMode;                // Edit mode
+    SM_ACCESS_LIST *AccessList;    // Access list
+    ACCESS *Access;                // Access list item
 } SM_EDIT_ACCESS;
 
 // Display status of the access list
 typedef struct SM_LINK
 {
-	SM_HUB *Hub;				// HUB
-	wchar_t *AccountName;		// Account name
+    SM_HUB *Hub;                // HUB
+    wchar_t *AccountName;        // Account name
 } SM_LINK;
 
 // Session status
 typedef struct SM_SESSION_STATUS
 {
-	SM_HUB *Hub;				// HUB
-	char *SessionName;			// Session name
+    SM_HUB *Hub;                // HUB
+    char *SessionName;            // Session name
 } SM_SESSION_STATUS;
 
 // Address table
 typedef struct SM_TABLE
 {
-	SM_HUB *Hub;				// HUB
-	RPC *Rpc;					// RPC
-	char *SessionName;			// Session name
+    SM_HUB *Hub;                // HUB
+    RPC *Rpc;                    // RPC
+    char *SessionName;            // Session name
 } SM_TABLE;
 
 // Certificate tool
 typedef struct SM_CERT
 {
-	X *x;						// Generated certificate
-	K *k;						// Generated secret key
-	X *root_x;					// Root certificate
-	K *root_k;					// Private key of the root certificate
-	bool do_not_save;			// Do not save to the file
-	char *default_cn;			// Default CN
-	bool root_only;				// Only the root certificate
+    X *x;                        // Generated certificate
+    K *k;                        // Generated secret key
+    X *root_x;                    // Root certificate
+    K *root_k;                    // Private key of the root certificate
+    bool do_not_save;            // Do not save to the file
+    char *default_cn;            // Default CN
+    bool root_only;                // Only the root certificate
 } SM_CERT;
 
 // Config edit
 typedef struct SM_CONFIG
 {
-	SM_SERVER *s;				// SM_SERVER
-	RPC_CONFIG Config;			// Config body
+    SM_SERVER *s;                // SM_SERVER
+    RPC_CONFIG Config;            // Config body
 } SM_CONFIG;
 
 // Hub_admin_option edit
 typedef struct SM_EDIT_AO
 {
-	SM_EDIT_HUB *e;
-	bool CanChange;
-	RPC_ADMIN_OPTION CurrentOptions;
-	RPC_ADMIN_OPTION DefaultOptions;
-	bool NewMode;
-	char Name[MAX_ADMIN_OPTION_NAME_LEN + 1];
-	UINT Value;
-	bool ExtOption;
+    SM_EDIT_HUB *e;
+    bool CanChange;
+    RPC_ADMIN_OPTION CurrentOptions;
+    RPC_ADMIN_OPTION DefaultOptions;
+    bool NewMode;
+    char Name[MAX_ADMIN_OPTION_NAME_LEN + 1];
+    UINT Value;
+    bool ExtOption;
 } SM_EDIT_AO;
 
 // Editing the switch
 typedef struct SM_L3SW
 {
-	SM_SERVER *s;
-	char *SwitchName;
-	bool Enable;
+    SM_SERVER *s;
+    char *SwitchName;
+    bool Enable;
 } SM_L3SW;
 
 // Specify the certificate and private key in the smart card
 typedef struct SM_SECURE_KEYPAIR
 {
-	UINT Id;
-	bool UseCert;
-	bool UseKey;
-	char CertName[MAX_SIZE];
-	char KeyName[MAX_SIZE];
-	bool Flag;
-	UINT BitmapId;
+    UINT Id;
+    bool UseCert;
+    bool UseKey;
+    char CertName[MAX_SIZE];
+    char KeyName[MAX_SIZE];
+    bool Flag;
+    UINT BitmapId;
 } SM_SECURE_KEYPAIR;
 
 // CRL edit
 typedef struct SM_EDIT_CRL
 {
-	SM_HUB *s;
-	bool NewCrl;
-	UINT Key;
+    SM_HUB *s;
+    bool NewCrl;
+    UINT Key;
 } SM_EDIT_CRL;
 
 // AC list edit
 typedef struct SM_EDIT_AC_LIST
 {
-	SM_EDIT_HUB *s;
-	LIST *AcList;
+    SM_EDIT_HUB *s;
+    LIST *AcList;
 } SM_EDIT_AC_LIST;
 
 // AC edit
 typedef struct SM_EDIT_AC
 {
-	SM_EDIT_AC_LIST *e;
-	UINT id;
+    SM_EDIT_AC_LIST *e;
+    UINT id;
 } SM_EDIT_AC;
 
 // Download the log File
 typedef struct SM_READ_LOG_FILE
 {
-	HWND hWnd;
-	SM_SERVER *s;
-	char *server_name;
-	char *filepath;
-	UINT totalsize;
-	bool cancel_flag;
-	BUF *Buffer;
+    HWND hWnd;
+    SM_SERVER *s;
+    char *server_name;
+    char *filepath;
+    UINT totalsize;
+    bool cancel_flag;
+    BUF *Buffer;
 } SM_READ_LOG_FILE;
 
 // Setup dialog
 typedef struct SM_SETUP
 {
-	SM_SERVER *s;
-	RPC *Rpc;
-	bool IsBridge;
-	bool UseRemote;			// Remote Access VPN
-	bool UseSite;			// LAN-to-LAN VPN
-	bool UseSiteEdge;		// VPN Server / Bridge to be installed in each site
-	char HubName[MAX_HUBNAME_LEN + 1];	// Virtual HUB name
-	bool Flag1;
-	bool Flag2;
+    SM_SERVER *s;
+    RPC *Rpc;
+    bool IsBridge;
+    bool UseRemote;            // Remote Access VPN
+    bool UseSite;            // LAN-to-LAN VPN
+    bool UseSiteEdge;        // VPN Server / Bridge to be installed in each site
+    char HubName[MAX_HUBNAME_LEN + 1];    // Virtual HUB name
+    bool Flag1;
+    bool Flag2;
 } SM_SETUP;
 
 // EtherIP ID edit dialog
 typedef struct SM_ETHERIP_ID
 {
-	SM_SERVER *s;
-	bool EditMode;
-	char EditId[MAX_SIZE];
-	bool InitCompleted;
-	ETHERIP_ID Data;
+    SM_SERVER *s;
+    bool EditMode;
+    char EditId[MAX_SIZE];
+    bool InitCompleted;
+    ETHERIP_ID Data;
 } SM_ETHERIP_ID;
 
 // DDNS dialog
 typedef struct SM_DDNS
 {
-	SM_SERVER *s;
-	DDNS_CLIENT_STATUS Status;
-	bool Flag;
-	bool HostnameSetFlag;
-	bool Changed;
-	bool Silent;
-	bool NoChangeCert;
-	bool DoNotPoll;
+    SM_SERVER *s;
+    DDNS_CLIENT_STATUS Status;
+    bool Flag;
+    bool HostnameSetFlag;
+    bool Changed;
+    bool Silent;
+    bool NoChangeCert;
+    bool DoNotPoll;
 } SM_DDNS;
 
 // VPN Azure dialog
 typedef struct SM_AZURE
 {
-	SM_SERVER *s;
-	bool OnSetup;
+    SM_SERVER *s;
+    bool OnSetup;
 } SM_AZURE;
 
 
@@ -499,7 +499,7 @@ void SmServerDlgInit(HWND hWnd, SM_SERVER *p);
 void SmServerDlgUpdate(HWND hWnd, SM_SERVER *p);
 void SmServerDlgRefresh(HWND hWnd, SM_SERVER *p);
 void SmStatusDlg(HWND hWnd, SM_SERVER *p, void *param, bool no_image, bool show_refresh_button, wchar_t *caption, UINT icon,
-				 SM_STATUS_INIT_PROC *init, SM_STATUS_REFRESH_PROC *refresh);
+                 SM_STATUS_INIT_PROC *init, SM_STATUS_REFRESH_PROC *refresh);
 UINT SmStatusDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam, void *param);
 bool SmRefreshHubStatus(HWND hWnd, SM_SERVER *p, void *param);
 void SmInsertTrafficInfo(LVB *b, TRAFFIC *t);
