@@ -102,228 +102,228 @@
 // Microsoft.h
 // Header of Microsoft.c
 
-#ifdef	OS_WIN32
+#ifdef    OS_WIN32
 
 // Make available the types for Windows even if windows.h is not included
-#ifndef	_WINDEF_
+#ifndef    _WINDEF_
 
 typedef void *HWND;
 
-#endif	// _WINDEF_
+#endif    // _WINDEF_
 
-#ifndef	MICROSOFT_H
-#define	MICROSOFT_H
+#ifndef    MICROSOFT_H
+#define    MICROSOFT_H
 
 
 // Constant for Event log
-#define	MS_EVENTLOG_TYPE_INFORMATION		0
-#define	MS_EVENTLOG_TYPE_WARNING			1
-#define	MS_EVENTLOG_TYPE_ERROR				2
+#define    MS_EVENTLOG_TYPE_INFORMATION        0
+#define    MS_EVENTLOG_TYPE_WARNING            1
+#define    MS_EVENTLOG_TYPE_ERROR                2
 
-#define	MS_RC_EVENTLOG_TYPE_INFORMATION		0x40000001L
-#define	MS_RC_EVENTLOG_TYPE_WARNING			0x80000002L
-#define	MS_RC_EVENTLOG_TYPE_ERROR			0xC0000003L
+#define    MS_RC_EVENTLOG_TYPE_INFORMATION        0x40000001L
+#define    MS_RC_EVENTLOG_TYPE_WARNING            0x80000002L
+#define    MS_RC_EVENTLOG_TYPE_ERROR            0xC0000003L
 
 
 // TCP/IP registry value
-#define	TCP_MAX_NUM_CONNECTIONS				16777214
+#define    TCP_MAX_NUM_CONNECTIONS                16777214
 
-#define	DEFAULT_TCP_MAX_WINDOW_SIZE_RECV	5955584
-#define	DEFAULT_TCP_MAX_WINDOW_SIZE_SEND	131072
-#define	DEFAULT_TCP_MAX_NUM_CONNECTIONS		16777214
+#define    DEFAULT_TCP_MAX_WINDOW_SIZE_RECV    5955584
+#define    DEFAULT_TCP_MAX_WINDOW_SIZE_SEND    131072
+#define    DEFAULT_TCP_MAX_NUM_CONNECTIONS        16777214
 
 // Constant
-#define	SVC_ARG_INSTALL				"/install"
-#define	SVC_ARG_UNINSTALL			"/uninstall"
-#define	SVC_ARG_START				"/start"
-#define	SVC_ARG_STOP				"/stop"
-#define	SVC_ARG_TEST				"/test"
-#define	SVC_ARG_USERMODE			"/usermode"
-#define	SVC_ARG_USERMODE_SHOWTRAY	"/usermode_showtray"
-#define	SVC_ARG_USERMODE_HIDETRAY	"/usermode_hidetray"
-#define	SVC_ARG_SERVICE				"/service"
-#define	SVC_ARG_SETUP_INSTALL		"/setup_install"
-#define	SVC_ARG_SETUP_UNINSTALL		"/setup_uninstall"
-#define	SVC_ARG_WIN9X_SERVICE		"/win9x_service"
-#define	SVC_ARG_WIN9X_INSTALL		"/win9x_install"
-#define	SVC_ARG_WIN9X_UNINSTALL		"/win9x_uninstall"
-#define	SVC_ARG_TCP					"/tcp"
-#define	SVC_ARG_TCP_UAC				"/tcp_uac"
-#define	SVC_ARG_TCP_UAC_W			L"/tcp_uac"
-#define	SVC_ARG_TCP_SETUP			"/tcpsetup"
-#define	SVC_ARG_TRAFFIC				"/traffic"
-#define	SVC_ARG_UIHELP				"/uihelp"
-#define	SVC_ARG_UIHELP_W			L"/uihelp"
-#define SVC_ARG_SILENT				"/silent"
+#define    SVC_ARG_INSTALL                "/install"
+#define    SVC_ARG_UNINSTALL            "/uninstall"
+#define    SVC_ARG_START                "/start"
+#define    SVC_ARG_STOP                "/stop"
+#define    SVC_ARG_TEST                "/test"
+#define    SVC_ARG_USERMODE            "/usermode"
+#define    SVC_ARG_USERMODE_SHOWTRAY    "/usermode_showtray"
+#define    SVC_ARG_USERMODE_HIDETRAY    "/usermode_hidetray"
+#define    SVC_ARG_SERVICE                "/service"
+#define    SVC_ARG_SETUP_INSTALL        "/setup_install"
+#define    SVC_ARG_SETUP_UNINSTALL        "/setup_uninstall"
+#define    SVC_ARG_WIN9X_SERVICE        "/win9x_service"
+#define    SVC_ARG_WIN9X_INSTALL        "/win9x_install"
+#define    SVC_ARG_WIN9X_UNINSTALL        "/win9x_uninstall"
+#define    SVC_ARG_TCP                    "/tcp"
+#define    SVC_ARG_TCP_UAC                "/tcp_uac"
+#define    SVC_ARG_TCP_UAC_W            L"/tcp_uac"
+#define    SVC_ARG_TCP_SETUP            "/tcpsetup"
+#define    SVC_ARG_TRAFFIC                "/traffic"
+#define    SVC_ARG_UIHELP                "/uihelp"
+#define    SVC_ARG_UIHELP_W            L"/uihelp"
+#define SVC_ARG_SILENT                "/silent"
 
 // Time to suicide, if the service freezed
-#define	SVC_SELFKILL_TIMEOUT		(5 * 60 * 1000)
+#define    SVC_SELFKILL_TIMEOUT        (5 * 60 * 1000)
 
 // The name of the device driver of the virtual LAN card for Win32 (first part)
-#define	VLAN_ADAPTER_NAME			"VPN Client Adapter"
-#define	VLAN_ADAPTER_NAME_OLD		"SoftEther VPN Client 2.0 Adapter"
+#define    VLAN_ADAPTER_NAME            "VPN Client Adapter"
+#define    VLAN_ADAPTER_NAME_OLD        "SoftEther VPN Client 2.0 Adapter"
 
 // The name of the device driver of the virtual LAN card for Win32 (full name)
-#define	VLAN_ADAPTER_NAME_TAG		"VPN Client Adapter - %s"
-#define	VLAN_ADAPTER_NAME_TAG_OLD	"SoftEther VPN Client 2.0 Adapter - %s"
+#define    VLAN_ADAPTER_NAME_TAG        "VPN Client Adapter - %s"
+#define    VLAN_ADAPTER_NAME_TAG_OLD    "SoftEther VPN Client 2.0 Adapter - %s"
 
 // Display name of Virtual LAN card in the [Network Connections] in Win32 (full name)
-#define	VLAN_CONNECTION_NAME		"%s - VPN Client"
-#define	VLAN_CONNECTION_NAME_OLD	"%s - SoftEther VPN Client 2.0"
+#define    VLAN_CONNECTION_NAME        "%s - VPN Client"
+#define    VLAN_CONNECTION_NAME_OLD    "%s - SoftEther VPN Client 2.0"
 
 
 // Suspend handler windows class name
-#define	MS_SUSPEND_HANDLER_WNDCLASSNAME	"MS_SUSPEND_HANDLER"
+#define    MS_SUSPEND_HANDLER_WNDCLASSNAME    "MS_SUSPEND_HANDLER"
 
 // Command line format in the service mode
-#define	SVC_RUN_COMMANDLINE			L"\"%s\" /service"
+#define    SVC_RUN_COMMANDLINE            L"\"%s\" /service"
 
 // Mode value
-#define	SVC_MODE_NONE				0
-#define	SVC_MODE_INSTALL			1
-#define	SVC_MODE_UNINSTALL			2
-#define	SVC_MODE_START				3
-#define	SVC_MODE_STOP				4
-#define	SVC_MODE_TEST				5
-#define	SVC_MODE_USERMODE			6
-#define	SVC_MODE_SERVICE			7
-#define	SVC_MODE_SETUP_INSTALL		8
-#define	SVC_MODE_SETUP_UNINSTALL	9
-#define	SVC_MODE_WIN9X_SERVICE		10
-#define	SVC_MODE_WIN9X_INSTALL		11
-#define	SVC_MODE_WIN9X_UNINSTALL	12
-#define	SVC_MODE_TCP				13
-#define	SVC_MODE_TCPSETUP			14
-#define	SVC_MODE_TRAFFIC			15
-#define	SVC_MODE_UIHELP				16
-#define	SVC_MODE_TCP_UAC			17
+#define    SVC_MODE_NONE                0
+#define    SVC_MODE_INSTALL            1
+#define    SVC_MODE_UNINSTALL            2
+#define    SVC_MODE_START                3
+#define    SVC_MODE_STOP                4
+#define    SVC_MODE_TEST                5
+#define    SVC_MODE_USERMODE            6
+#define    SVC_MODE_SERVICE            7
+#define    SVC_MODE_SETUP_INSTALL        8
+#define    SVC_MODE_SETUP_UNINSTALL    9
+#define    SVC_MODE_WIN9X_SERVICE        10
+#define    SVC_MODE_WIN9X_INSTALL        11
+#define    SVC_MODE_WIN9X_UNINSTALL    12
+#define    SVC_MODE_TCP                13
+#define    SVC_MODE_TCPSETUP            14
+#define    SVC_MODE_TRAFFIC            15
+#define    SVC_MODE_UIHELP                16
+#define    SVC_MODE_TCP_UAC            17
 
 
-#define	WIN9X_SVC_REGKEY_1			"Software\\Microsoft\\Windows\\CurrentVersion\\RunServices"
-#define	WIN9X_SVC_REGKEY_2			"Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+#define    WIN9X_SVC_REGKEY_1            "Software\\Microsoft\\Windows\\CurrentVersion\\RunServices"
+#define    WIN9X_SVC_REGKEY_2            "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 
-#define	VISTA_MMCSS_KEYNAME			"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks"
-#define	VISTA_MMCSS_FILENAME		"mmcss_backup.dat"
+#define    VISTA_MMCSS_KEYNAME            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks"
+#define    VISTA_MMCSS_FILENAME        "mmcss_backup.dat"
 
-#define	SVC_NAME					"SVC_%s_NAME"
-#define	SVC_TITLE					"SVC_%s_TITLE"
-#define	SVC_DESCRIPT				"SVC_%s_DESCRIPT"
+#define    SVC_NAME                    "SVC_%s_NAME"
+#define    SVC_TITLE                    "SVC_%s_TITLE"
+#define    SVC_DESCRIPT                "SVC_%s_DESCRIPT"
 
-#define	SVC_USERMODE_SETTING_KEY	"Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\UserMode Settings"
-#define	SVC_HIDETRAY_REG_VALUE		"HideTray_%S"
+#define    SVC_USERMODE_SETTING_KEY    "Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\UserMode Settings"
+#define    SVC_HIDETRAY_REG_VALUE        "HideTray_%S"
 
-#define	SVC_CALLING_SM_PROCESS_ID_KEY	"Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\Service Control\\%s"
-#define SVC_CALLING_SM_PROCESS_ID_VALUE	"ProcessId"
+#define    SVC_CALLING_SM_PROCESS_ID_KEY    "Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\Service Control\\%s"
+#define SVC_CALLING_SM_PROCESS_ID_VALUE    "ProcessId"
 
-#define	SOFTETHER_FW_SCRIPT_HASH	"Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\FW ScriptHash"
+#define    SOFTETHER_FW_SCRIPT_HASH    "Software\\" GC_REG_COMPANY_NAME "\\PacketiX VPN\\FW ScriptHash"
 
-#define	MMCSS_PROFILE_KEYNAME		"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile"
+#define    MMCSS_PROFILE_KEYNAME        "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile"
 
 // Other constants
-#define	MS_REG_TCP_SETTING_KEY		"Software\\" GC_REG_COMPANY_NAME "\\Network Settings"
+#define    MS_REG_TCP_SETTING_KEY        "Software\\" GC_REG_COMPANY_NAME "\\Network Settings"
 
 
 
 // Constants about driver
-#define	DRIVER_INSTALL_SYS_NAME_TAG_NEW	"Neo_%04u.sys"
-#define	DRIVER_INSTALL_SYS_NAME_TAG_MAXID	128				// Maximum number of install
+#define    DRIVER_INSTALL_SYS_NAME_TAG_NEW    "Neo_%04u.sys"
+#define    DRIVER_INSTALL_SYS_NAME_TAG_MAXID    128                // Maximum number of install
 
 
 // Vista driver installer related
-#define	VISTA_DRIVER_INSTALLER_SRC	L"|driver_installer.exe"
-#define	VISTA_DRIVER_INSTALLER_SRC_X64	L"|driver_installer_x64.exe"
-#define	VISTA_DRIVER_INSTALLER_SRC_IA64	L"|driver_installer_ia64.exe"
-#define	VISTA_DRIVER_INSTALLER_DST	L"%s\\driver_installer.exe"
+#define    VISTA_DRIVER_INSTALLER_SRC    L"|driver_installer.exe"
+#define    VISTA_DRIVER_INSTALLER_SRC_X64    L"|driver_installer_x64.exe"
+#define    VISTA_DRIVER_INSTALLER_SRC_IA64    L"|driver_installer_ia64.exe"
+#define    VISTA_DRIVER_INSTALLER_DST    L"%s\\driver_installer.exe"
 
-#define	DRIVER_DEVICE_ID_TAG		"NeoAdapter_%s"
+#define    DRIVER_DEVICE_ID_TAG        "NeoAdapter_%s"
 
 
-#if		(defined(MICROSOFT_C) || defined(NETWORK_C)) && (defined(OS_WIN32))
+#if        (defined(MICROSOFT_C) || defined(NETWORK_C)) && (defined(OS_WIN32))
 
 typedef enum __TCP_TABLE_CLASS {
-	_TCP_TABLE_BASIC_LISTENER,
-	_TCP_TABLE_BASIC_CONNECTIONS,
-	_TCP_TABLE_BASIC_ALL,
-	_TCP_TABLE_OWNER_PID_LISTENER,
-	_TCP_TABLE_OWNER_PID_CONNECTIONS,
-	_TCP_TABLE_OWNER_PID_ALL,
-	_TCP_TABLE_OWNER_MODULE_LISTENER,
-	_TCP_TABLE_OWNER_MODULE_CONNECTIONS,
-	_TCP_TABLE_OWNER_MODULE_ALL
+    _TCP_TABLE_BASIC_LISTENER,
+    _TCP_TABLE_BASIC_CONNECTIONS,
+    _TCP_TABLE_BASIC_ALL,
+    _TCP_TABLE_OWNER_PID_LISTENER,
+    _TCP_TABLE_OWNER_PID_CONNECTIONS,
+    _TCP_TABLE_OWNER_PID_ALL,
+    _TCP_TABLE_OWNER_MODULE_LISTENER,
+    _TCP_TABLE_OWNER_MODULE_CONNECTIONS,
+    _TCP_TABLE_OWNER_MODULE_ALL
 } _TCP_TABLE_CLASS, *_PTCP_TABLE_CLASS;
 
 // A pointer to the network related Win32 API function
 typedef struct NETWORK_WIN32_FUNCTIONS
 {
-	HINSTANCE hIpHlpApi32;
-	HINSTANCE hIcmp;
-	DWORD (WINAPI *DeleteIpForwardEntry)(PMIB_IPFORWARDROW);
-	DWORD (WINAPI *CreateIpForwardEntry)(PMIB_IPFORWARDROW);
-	DWORD (WINAPI *GetIpForwardTable)(PMIB_IPFORWARDTABLE, PULONG, BOOL);
-	DWORD (WINAPI *GetNetworkParams)(PFIXED_INFO, PULONG);
-	ULONG (WINAPI *GetAdaptersAddresses)(ULONG, ULONG, PVOID, PIP_ADAPTER_ADDRESSES, PULONG);
-	DWORD (WINAPI *GetIfTable)(PMIB_IFTABLE, PULONG, BOOL);
-	DWORD (WINAPI *GetIfTable2)(void **);
-	void (WINAPI *FreeMibTable)(PVOID);
-	DWORD (WINAPI *IpRenewAddress)(PIP_ADAPTER_INDEX_MAP);
-	DWORD (WINAPI *IpReleaseAddress)(PIP_ADAPTER_INDEX_MAP);
-	DWORD (WINAPI *GetInterfaceInfo)(PIP_INTERFACE_INFO, PULONG);
-	DWORD (WINAPI *GetAdaptersInfo)(PIP_ADAPTER_INFO, PULONG);
-	DWORD (WINAPI *GetExtendedTcpTable)(PVOID, PDWORD, BOOL, ULONG, _TCP_TABLE_CLASS, ULONG);
-	DWORD (WINAPI *AllocateAndGetTcpExTableFromStack)(PVOID *, BOOL, HANDLE, DWORD, DWORD);
-	DWORD (WINAPI *GetTcpTable)(PMIB_TCPTABLE, PDWORD, BOOL);
-	DWORD (WINAPI *NotifyRouteChange)(PHANDLE, LPOVERLAPPED);
-	BOOL (WINAPI *CancelIPChangeNotify)(LPOVERLAPPED);
-	DWORD (WINAPI *NhpAllocateAndGetInterfaceInfoFromStack)(IP_INTERFACE_NAME_INFO **,
-		PDWORD, BOOL, HANDLE, DWORD);
-	HANDLE (WINAPI *IcmpCreateFile)();
-	BOOL (WINAPI *IcmpCloseHandle)(HANDLE);
-	DWORD (WINAPI *IcmpSendEcho)(HANDLE, IPAddr, LPVOID, WORD, PIP_OPTION_INFORMATION,
-		LPVOID, DWORD, DWORD);
+    HINSTANCE hIpHlpApi32;
+    HINSTANCE hIcmp;
+    DWORD (WINAPI *DeleteIpForwardEntry)(PMIB_IPFORWARDROW);
+    DWORD (WINAPI *CreateIpForwardEntry)(PMIB_IPFORWARDROW);
+    DWORD (WINAPI *GetIpForwardTable)(PMIB_IPFORWARDTABLE, PULONG, BOOL);
+    DWORD (WINAPI *GetNetworkParams)(PFIXED_INFO, PULONG);
+    ULONG (WINAPI *GetAdaptersAddresses)(ULONG, ULONG, PVOID, PIP_ADAPTER_ADDRESSES, PULONG);
+    DWORD (WINAPI *GetIfTable)(PMIB_IFTABLE, PULONG, BOOL);
+    DWORD (WINAPI *GetIfTable2)(void **);
+    void (WINAPI *FreeMibTable)(PVOID);
+    DWORD (WINAPI *IpRenewAddress)(PIP_ADAPTER_INDEX_MAP);
+    DWORD (WINAPI *IpReleaseAddress)(PIP_ADAPTER_INDEX_MAP);
+    DWORD (WINAPI *GetInterfaceInfo)(PIP_INTERFACE_INFO, PULONG);
+    DWORD (WINAPI *GetAdaptersInfo)(PIP_ADAPTER_INFO, PULONG);
+    DWORD (WINAPI *GetExtendedTcpTable)(PVOID, PDWORD, BOOL, ULONG, _TCP_TABLE_CLASS, ULONG);
+    DWORD (WINAPI *AllocateAndGetTcpExTableFromStack)(PVOID *, BOOL, HANDLE, DWORD, DWORD);
+    DWORD (WINAPI *GetTcpTable)(PMIB_TCPTABLE, PDWORD, BOOL);
+    DWORD (WINAPI *NotifyRouteChange)(PHANDLE, LPOVERLAPPED);
+    BOOL (WINAPI *CancelIPChangeNotify)(LPOVERLAPPED);
+    DWORD (WINAPI *NhpAllocateAndGetInterfaceInfoFromStack)(IP_INTERFACE_NAME_INFO **,
+        PDWORD, BOOL, HANDLE, DWORD);
+    HANDLE (WINAPI *IcmpCreateFile)();
+    BOOL (WINAPI *IcmpCloseHandle)(HANDLE);
+    DWORD (WINAPI *IcmpSendEcho)(HANDLE, IPAddr, LPVOID, WORD, PIP_OPTION_INFORMATION,
+        LPVOID, DWORD, DWORD);
 } NETWORK_WIN32_FUNCTIONS;
 #endif
 
 
-#ifdef	MICROSOFT_C
+#ifdef    MICROSOFT_C
 // WCM related code on Windows 8
 typedef enum _MS_WCM_PROPERTY
 {
-	ms_wcm_global_property_domain_policy,
-	ms_wcm_global_property_minimize_policy,
-	ms_wcm_global_property_roaming_policy,  
-	ms_wcm_global_property_powermanagement_policy,
-	ms_wcm_intf_property_connection_cost,   //used to set/get cost level and flags for the connection
-	ms_wcm_intf_property_dataplan_status,   //used by MNO to indicate plan data associated with new cost
-	ms_wcm_intf_property_hotspot_profile,   //used to store hotspot profile (WISPr credentials)
+    ms_wcm_global_property_domain_policy,
+    ms_wcm_global_property_minimize_policy,
+    ms_wcm_global_property_roaming_policy,  
+    ms_wcm_global_property_powermanagement_policy,
+    ms_wcm_intf_property_connection_cost,   //used to set/get cost level and flags for the connection
+    ms_wcm_intf_property_dataplan_status,   //used by MNO to indicate plan data associated with new cost
+    ms_wcm_intf_property_hotspot_profile,   //used to store hotspot profile (WISPr credentials)
 } MS_WCM_PROPERTY, *MS_PWCM_PROPERTY;
 
 typedef struct _MS_WCM_POLICY_VALUE {
-	BOOL fValue;
-	BOOL fIsGroupPolicy;
+    BOOL fValue;
+    BOOL fIsGroupPolicy;
 } MS_WCM_POLICY_VALUE, *MS_PWCM_POLICY_VALUE;
 
 #define MS_WCM_MAX_PROFILE_NAME            256
 
 typedef enum _MS_WCM_MEDIA_TYPE
 {
-	ms_wcm_media_unknown,
-	ms_wcm_media_ethernet,
-	ms_wcm_media_wlan,
-	ms_wcm_media_mbn,
-	ms_wcm_media_invalid,
-	ms_wcm_media_max
+    ms_wcm_media_unknown,
+    ms_wcm_media_ethernet,
+    ms_wcm_media_wlan,
+    ms_wcm_media_mbn,
+    ms_wcm_media_invalid,
+    ms_wcm_media_max
 } MS_WCM_MEDIA_TYPE, *MS_PWCM_MEDIA_TYPE;
 
 typedef struct _MS_WCM_PROFILE_INFO {
-	WCHAR strProfileName[MS_WCM_MAX_PROFILE_NAME];
-	GUID AdapterGUID;
-	MS_WCM_MEDIA_TYPE Media;
+    WCHAR strProfileName[MS_WCM_MAX_PROFILE_NAME];
+    GUID AdapterGUID;
+    MS_WCM_MEDIA_TYPE Media;
 } MS_WCM_PROFILE_INFO, *MS_PWCM_PROFILE_INFO;
 
 typedef struct _MS_WCM_PROFILE_INFO_LIST {
-	DWORD            dwNumberOfItems;
+    DWORD            dwNumberOfItems;
 
-	MS_WCM_PROFILE_INFO ProfileInfo[1];
+    MS_WCM_PROFILE_INFO ProfileInfo[1];
 
 } MS_WCM_PROFILE_INFO_LIST, *MS_PWCM_PROFILE_INFO_LIST;
 
@@ -331,201 +331,201 @@ typedef struct _MS_WCM_PROFILE_INFO_LIST {
 // Internal structure
 typedef struct MS
 {
-	HINSTANCE hInst;
-	HINSTANCE hKernel32;
-	bool IsNt;
-	bool IsAdmin;
-	struct NT_API *nt;
-	HANDLE hCurrentProcess;
-	UINT CurrentProcessId;
-	bool MiniDumpEnabled;
-	char *ExeFileName;
-	char *ExeFileDir;
-	char *WindowsDir;
-	char *System32Dir;
-	char *TempDir;
-	char *WinTempDir;
-	char *WindowsDrive;
-	char *ProgramFilesDir;
-	char *ProgramFilesDirX86;
-	char *ProgramFilesDirX64;
-	char *CommonStartMenuDir;
-	char *CommonProgramsDir;
-	char *CommonStartupDir;
-	char *CommonAppDataDir;
-	char *CommonDesktopDir;
-	char *PersonalStartMenuDir;
-	char *PersonalProgramsDir;
-	char *PersonalStartupDir;
-	char *PersonalAppDataDir;
-	char *PersonalDesktopDir;
-	char *MyDocumentsDir;
-	char *LocalAppDataDir;
-	char *MyTempDir;
-	char *UserName;
-	char *UserNameEx;
-	wchar_t *ExeFileNameW;
-	wchar_t *ExeFileDirW;
-	wchar_t *WindowsDirW;
-	wchar_t *System32DirW;
-	wchar_t *TempDirW;
-	wchar_t *WinTempDirW;
-	wchar_t *WindowsDriveW;
-	wchar_t *ProgramFilesDirW;
-	wchar_t *ProgramFilesDirX86W;
-	wchar_t *ProgramFilesDirX64W;
-	wchar_t *CommonStartMenuDirW;
-	wchar_t *CommonProgramsDirW;
-	wchar_t *CommonStartupDirW;
-	wchar_t *CommonAppDataDirW;
-	wchar_t *CommonDesktopDirW;
-	wchar_t *PersonalStartMenuDirW;
-	wchar_t *PersonalProgramsDirW;
-	wchar_t *PersonalStartupDirW;
-	wchar_t *PersonalAppDataDirW;
-	wchar_t *PersonalDesktopDirW;
-	wchar_t *MyDocumentsDirW;
-	wchar_t *LocalAppDataDirW;
-	wchar_t *MyTempDirW;
-	wchar_t *UserNameW;
-	wchar_t *UserNameExW;
-	wchar_t *MinidumpBaseFileNameW;
-	IO *LockFile;
-	bool IsWine;
+    HINSTANCE hInst;
+    HINSTANCE hKernel32;
+    bool IsNt;
+    bool IsAdmin;
+    struct NT_API *nt;
+    HANDLE hCurrentProcess;
+    UINT CurrentProcessId;
+    bool MiniDumpEnabled;
+    char *ExeFileName;
+    char *ExeFileDir;
+    char *WindowsDir;
+    char *System32Dir;
+    char *TempDir;
+    char *WinTempDir;
+    char *WindowsDrive;
+    char *ProgramFilesDir;
+    char *ProgramFilesDirX86;
+    char *ProgramFilesDirX64;
+    char *CommonStartMenuDir;
+    char *CommonProgramsDir;
+    char *CommonStartupDir;
+    char *CommonAppDataDir;
+    char *CommonDesktopDir;
+    char *PersonalStartMenuDir;
+    char *PersonalProgramsDir;
+    char *PersonalStartupDir;
+    char *PersonalAppDataDir;
+    char *PersonalDesktopDir;
+    char *MyDocumentsDir;
+    char *LocalAppDataDir;
+    char *MyTempDir;
+    char *UserName;
+    char *UserNameEx;
+    wchar_t *ExeFileNameW;
+    wchar_t *ExeFileDirW;
+    wchar_t *WindowsDirW;
+    wchar_t *System32DirW;
+    wchar_t *TempDirW;
+    wchar_t *WinTempDirW;
+    wchar_t *WindowsDriveW;
+    wchar_t *ProgramFilesDirW;
+    wchar_t *ProgramFilesDirX86W;
+    wchar_t *ProgramFilesDirX64W;
+    wchar_t *CommonStartMenuDirW;
+    wchar_t *CommonProgramsDirW;
+    wchar_t *CommonStartupDirW;
+    wchar_t *CommonAppDataDirW;
+    wchar_t *CommonDesktopDirW;
+    wchar_t *PersonalStartMenuDirW;
+    wchar_t *PersonalProgramsDirW;
+    wchar_t *PersonalStartupDirW;
+    wchar_t *PersonalAppDataDirW;
+    wchar_t *PersonalDesktopDirW;
+    wchar_t *MyDocumentsDirW;
+    wchar_t *LocalAppDataDirW;
+    wchar_t *MyTempDirW;
+    wchar_t *UserNameW;
+    wchar_t *UserNameExW;
+    wchar_t *MinidumpBaseFileNameW;
+    IO *LockFile;
+    bool IsWine;
 } MS;
 
 // For Windows NT API
 typedef struct NT_API
 {
-	HINSTANCE hAdvapi32;
-	HINSTANCE hShell32;
-	HINSTANCE hNewDev;
-	HINSTANCE hSetupApi;
-	HINSTANCE hWtsApi32;
-	HINSTANCE hPsApi;
-	HINSTANCE hKernel32;
-	HINSTANCE hSecur32;
-	HINSTANCE hUser32;
-	HINSTANCE hDbgHelp;
-	HINSTANCE hWcmapi;
-	HINSTANCE hDwmapi;
-	BOOL (WINAPI *OpenProcessToken)(HANDLE, DWORD, PHANDLE);
-	BOOL (WINAPI *LookupPrivilegeValue)(char *, char *, PLUID);
-	BOOL (WINAPI *AdjustTokenPrivileges)(HANDLE, BOOL, PTOKEN_PRIVILEGES, DWORD, PTOKEN_PRIVILEGES, PDWORD);
-	BOOL (WINAPI *InitiateSystemShutdown)(LPTSTR, LPTSTR, DWORD, BOOL, BOOL);
-	BOOL (WINAPI *LogonUserW)(wchar_t *, wchar_t *, wchar_t *, DWORD, DWORD, HANDLE *);
-	BOOL (WINAPI *LogonUserA)(char *, char *, char *, DWORD, DWORD, HANDLE *);
-	BOOL (WINAPI *UpdateDriverForPlugAndPlayDevicesW)(HWND hWnd, wchar_t *hardware_id, wchar_t *inf_path, UINT flag, BOOL *need_reboot);
-	UINT (WINAPI *CM_Get_DevNode_Status_Ex)(UINT *, UINT *, DWORD, UINT, HANDLE);
-	UINT (WINAPI *CM_Get_Device_ID_ExA)(DWORD, char *, UINT, UINT, HANDLE);
-	UINT (WINAPI *WTSQuerySessionInformation)(HANDLE, DWORD, WTS_INFO_CLASS, wchar_t *, DWORD *);
-	void (WINAPI *WTSFreeMemory)(void *);
-	BOOL (WINAPI *WTSDisconnectSession)(HANDLE, DWORD, BOOL);
-	BOOL (WINAPI *WTSEnumerateSessions)(HANDLE, DWORD, DWORD, PWTS_SESSION_INFO *, DWORD *);
-	BOOL (WINAPI *WTSRegisterSessionNotification)(HWND, DWORD);
-	BOOL (WINAPI *WTSUnRegisterSessionNotification)(HWND);
-	SC_HANDLE (WINAPI *OpenSCManager)(LPCTSTR, LPCTSTR, DWORD);
-	SC_HANDLE (WINAPI *CreateServiceA)(SC_HANDLE, LPCTSTR, LPCTSTR, DWORD, DWORD, DWORD, DWORD, LPCTSTR, LPCTSTR, LPDWORD, LPCTSTR, LPCTSTR, LPCTSTR);
-	SC_HANDLE (WINAPI *CreateServiceW)(SC_HANDLE, LPCWSTR, LPCWSTR, DWORD, DWORD, DWORD, DWORD, LPCWSTR, LPCWSTR, LPDWORD, LPCWSTR, LPCWSTR, LPCWSTR);
-	BOOL (WINAPI *ChangeServiceConfig2)(SC_HANDLE, DWORD, LPVOID);
-	BOOL (WINAPI *CloseServiceHandle)(SC_HANDLE);
-	SC_HANDLE (WINAPI *OpenService)(SC_HANDLE, LPCTSTR, DWORD);
-	BOOL (WINAPI *QueryServiceStatus)(SC_HANDLE, LPSERVICE_STATUS);
-	BOOL (WINAPI *StartService)(SC_HANDLE, DWORD, LPCTSTR);
-	BOOL (WINAPI *ControlService)(SC_HANDLE, DWORD, LPSERVICE_STATUS);
-	BOOL (WINAPI *SetServiceStatus)(SERVICE_STATUS_HANDLE, LPSERVICE_STATUS);
-	SERVICE_STATUS_HANDLE (WINAPI *RegisterServiceCtrlHandler)(LPCTSTR, LPHANDLER_FUNCTION);
-	BOOL (WINAPI *StartServiceCtrlDispatcher)(CONST LPSERVICE_TABLE_ENTRY);
-	BOOL (WINAPI *DeleteService)(SC_HANDLE);
-	BOOL (WINAPI *EnumProcesses)(DWORD *, DWORD, DWORD *);
-	BOOL (WINAPI *EnumProcessModules)(HANDLE, HMODULE *, DWORD, DWORD *);
-	DWORD (WINAPI *GetModuleFileNameExA)(HANDLE, HMODULE, LPSTR, DWORD);
-	DWORD (WINAPI *GetModuleFileNameExW)(HANDLE, HMODULE, LPWSTR, DWORD);
-	DWORD (WINAPI *GetProcessImageFileNameA)(HANDLE, LPSTR, DWORD);
-	DWORD (WINAPI *GetProcessImageFileNameW)(HANDLE, LPWSTR, DWORD);
-	BOOL (WINAPI *QueryFullProcessImageNameA)(HANDLE, DWORD, LPSTR, PDWORD);
-	BOOL (WINAPI *QueryFullProcessImageNameW)(HANDLE, DWORD, LPWSTR, PDWORD);
-	LONG (WINAPI *RegDeleteKeyExA)(HKEY, LPCTSTR, REGSAM, DWORD);
-	BOOL (WINAPI *IsWow64Process)(HANDLE, BOOL *);
-	void (WINAPI *GetNativeSystemInfo)(SYSTEM_INFO *);
-	BOOL (WINAPI *DuplicateTokenEx)(HANDLE, DWORD, SECURITY_ATTRIBUTES *, SECURITY_IMPERSONATION_LEVEL, TOKEN_TYPE, HANDLE *);
-	BOOL (WINAPI *ConvertStringSidToSidA)(LPCSTR, PSID *);
-	BOOL (WINAPI *SetTokenInformation)(HANDLE, TOKEN_INFORMATION_CLASS, void *, DWORD);
-	BOOL (WINAPI *GetTokenInformation)(HANDLE, TOKEN_INFORMATION_CLASS, void *, DWORD, PDWORD);
-	BOOL (WINAPI *CreateProcessAsUserA)(HANDLE, LPCSTR, LPSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, void *, LPCSTR, LPSTARTUPINFOA, LPPROCESS_INFORMATION);
-	BOOL (WINAPI *CreateProcessAsUserW)(HANDLE, LPCWSTR, LPWSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, void *, LPCWSTR, LPSTARTUPINFOW, LPPROCESS_INFORMATION);
-	BOOL (WINAPI *LookupAccountSidA)(LPCSTR,PSID,LPSTR,LPDWORD,LPSTR,LPDWORD,PSID_NAME_USE);
-	BOOL (WINAPI *LookupAccountNameA)(LPCSTR,LPCSTR,PSID,LPDWORD,LPSTR,LPDWORD,PSID_NAME_USE);
-	BOOL (WINAPI *GetUserNameExA)(EXTENDED_NAME_FORMAT, LPSTR, PULONG);
-	BOOL (WINAPI *GetUserNameExW)(EXTENDED_NAME_FORMAT, LPWSTR, PULONG);
-	BOOL (WINAPI *SwitchDesktop)(HDESK);
-	HDESK (WINAPI *OpenDesktopA)(LPTSTR, DWORD, BOOL, ACCESS_MASK);
-	BOOL (WINAPI *CloseDesktop)(HDESK);
-	BOOL (WINAPI *SetProcessShutdownParameters)(DWORD, DWORD);
-	HANDLE (WINAPI *RegisterEventSourceW)(LPCWSTR, LPCWSTR);
-	BOOL (WINAPI *ReportEventW)(HANDLE, WORD, WORD, DWORD, PSID, WORD, DWORD, LPCWSTR *, LPVOID);
-	BOOL (WINAPI *DeregisterEventSource)(HANDLE);
-	BOOL (WINAPI *Wow64DisableWow64FsRedirection)(void **);
-	BOOLEAN (WINAPI *Wow64EnableWow64FsRedirection)(BOOLEAN);
-	BOOL (WINAPI *Wow64RevertWow64FsRedirection)(void *);
-	BOOL (WINAPI *GetFileInformationByHandle)(HANDLE, LPBY_HANDLE_FILE_INFORMATION);
-	HANDLE (WINAPI *GetProcessHeap)();
-	BOOL (WINAPI *MiniDumpWriteDump)(HANDLE, DWORD, HANDLE, MINIDUMP_TYPE,
-		PMINIDUMP_EXCEPTION_INFORMATION, PMINIDUMP_USER_STREAM_INFORMATION,
-		PMINIDUMP_CALLBACK_INFORMATION);
-	BOOL (WINAPI *AllocateLocallyUniqueId)(PLUID);
-	NTSTATUS (NTAPI *LsaConnectUntrusted)(PHANDLE);
-	NTSTATUS (NTAPI *LsaLookupAuthenticationPackage)(HANDLE, PLSA_STRING, PULONG);
-	NTSTATUS (NTAPI *LsaLogonUser)(HANDLE, PLSA_STRING, SECURITY_LOGON_TYPE, ULONG,
-		PVOID, ULONG, PTOKEN_GROUPS, PTOKEN_SOURCE, PVOID, PULONG, PLUID, PHANDLE,
-		PQUOTA_LIMITS, PNTSTATUS);
-	NTSTATUS (NTAPI *LsaDeregisterLogonProcess)(HANDLE);
-	NTSTATUS (NTAPI *LsaFreeReturnBuffer)(PVOID);
-	DWORD (WINAPI *WcmQueryProperty)(const GUID *, LPCWSTR, MS_WCM_PROPERTY, PVOID, PDWORD, PBYTE *);
-	DWORD (WINAPI *WcmSetProperty)(const GUID *, LPCWSTR, MS_WCM_PROPERTY, PVOID, DWORD, const BYTE *);
-	void (WINAPI *WcmFreeMemory)(PVOID);
-	DWORD (WINAPI *WcmGetProfileList)(PVOID, MS_WCM_PROFILE_INFO_LIST **ppProfileList);
-	DWORD (WINAPI *SetNamedSecurityInfoW)(LPWSTR, UINT, SECURITY_INFORMATION, PSID, PSID, PACL, PACL);
-	BOOL (WINAPI *AddAccessAllowedAceEx)(PACL, DWORD, DWORD, DWORD, PSID);
-	HRESULT (WINAPI *DwmIsCompositionEnabled)(BOOL *);
-	BOOL (WINAPI *GetComputerNameExW)(COMPUTER_NAME_FORMAT, LPWSTR, LPDWORD);
-	LONG (WINAPI *RegLoadKeyW)(HKEY, LPCWSTR, LPCWSTR);
-	LONG (WINAPI *RegUnLoadKeyW)(HKEY, LPCWSTR);
+    HINSTANCE hAdvapi32;
+    HINSTANCE hShell32;
+    HINSTANCE hNewDev;
+    HINSTANCE hSetupApi;
+    HINSTANCE hWtsApi32;
+    HINSTANCE hPsApi;
+    HINSTANCE hKernel32;
+    HINSTANCE hSecur32;
+    HINSTANCE hUser32;
+    HINSTANCE hDbgHelp;
+    HINSTANCE hWcmapi;
+    HINSTANCE hDwmapi;
+    BOOL (WINAPI *OpenProcessToken)(HANDLE, DWORD, PHANDLE);
+    BOOL (WINAPI *LookupPrivilegeValue)(char *, char *, PLUID);
+    BOOL (WINAPI *AdjustTokenPrivileges)(HANDLE, BOOL, PTOKEN_PRIVILEGES, DWORD, PTOKEN_PRIVILEGES, PDWORD);
+    BOOL (WINAPI *InitiateSystemShutdown)(LPTSTR, LPTSTR, DWORD, BOOL, BOOL);
+    BOOL (WINAPI *LogonUserW)(wchar_t *, wchar_t *, wchar_t *, DWORD, DWORD, HANDLE *);
+    BOOL (WINAPI *LogonUserA)(char *, char *, char *, DWORD, DWORD, HANDLE *);
+    BOOL (WINAPI *UpdateDriverForPlugAndPlayDevicesW)(HWND hWnd, wchar_t *hardware_id, wchar_t *inf_path, UINT flag, BOOL *need_reboot);
+    UINT (WINAPI *CM_Get_DevNode_Status_Ex)(UINT *, UINT *, DWORD, UINT, HANDLE);
+    UINT (WINAPI *CM_Get_Device_ID_ExA)(DWORD, char *, UINT, UINT, HANDLE);
+    UINT (WINAPI *WTSQuerySessionInformation)(HANDLE, DWORD, WTS_INFO_CLASS, wchar_t *, DWORD *);
+    void (WINAPI *WTSFreeMemory)(void *);
+    BOOL (WINAPI *WTSDisconnectSession)(HANDLE, DWORD, BOOL);
+    BOOL (WINAPI *WTSEnumerateSessions)(HANDLE, DWORD, DWORD, PWTS_SESSION_INFO *, DWORD *);
+    BOOL (WINAPI *WTSRegisterSessionNotification)(HWND, DWORD);
+    BOOL (WINAPI *WTSUnRegisterSessionNotification)(HWND);
+    SC_HANDLE (WINAPI *OpenSCManager)(LPCTSTR, LPCTSTR, DWORD);
+    SC_HANDLE (WINAPI *CreateServiceA)(SC_HANDLE, LPCTSTR, LPCTSTR, DWORD, DWORD, DWORD, DWORD, LPCTSTR, LPCTSTR, LPDWORD, LPCTSTR, LPCTSTR, LPCTSTR);
+    SC_HANDLE (WINAPI *CreateServiceW)(SC_HANDLE, LPCWSTR, LPCWSTR, DWORD, DWORD, DWORD, DWORD, LPCWSTR, LPCWSTR, LPDWORD, LPCWSTR, LPCWSTR, LPCWSTR);
+    BOOL (WINAPI *ChangeServiceConfig2)(SC_HANDLE, DWORD, LPVOID);
+    BOOL (WINAPI *CloseServiceHandle)(SC_HANDLE);
+    SC_HANDLE (WINAPI *OpenService)(SC_HANDLE, LPCTSTR, DWORD);
+    BOOL (WINAPI *QueryServiceStatus)(SC_HANDLE, LPSERVICE_STATUS);
+    BOOL (WINAPI *StartService)(SC_HANDLE, DWORD, LPCTSTR);
+    BOOL (WINAPI *ControlService)(SC_HANDLE, DWORD, LPSERVICE_STATUS);
+    BOOL (WINAPI *SetServiceStatus)(SERVICE_STATUS_HANDLE, LPSERVICE_STATUS);
+    SERVICE_STATUS_HANDLE (WINAPI *RegisterServiceCtrlHandler)(LPCTSTR, LPHANDLER_FUNCTION);
+    BOOL (WINAPI *StartServiceCtrlDispatcher)(CONST LPSERVICE_TABLE_ENTRY);
+    BOOL (WINAPI *DeleteService)(SC_HANDLE);
+    BOOL (WINAPI *EnumProcesses)(DWORD *, DWORD, DWORD *);
+    BOOL (WINAPI *EnumProcessModules)(HANDLE, HMODULE *, DWORD, DWORD *);
+    DWORD (WINAPI *GetModuleFileNameExA)(HANDLE, HMODULE, LPSTR, DWORD);
+    DWORD (WINAPI *GetModuleFileNameExW)(HANDLE, HMODULE, LPWSTR, DWORD);
+    DWORD (WINAPI *GetProcessImageFileNameA)(HANDLE, LPSTR, DWORD);
+    DWORD (WINAPI *GetProcessImageFileNameW)(HANDLE, LPWSTR, DWORD);
+    BOOL (WINAPI *QueryFullProcessImageNameA)(HANDLE, DWORD, LPSTR, PDWORD);
+    BOOL (WINAPI *QueryFullProcessImageNameW)(HANDLE, DWORD, LPWSTR, PDWORD);
+    LONG (WINAPI *RegDeleteKeyExA)(HKEY, LPCTSTR, REGSAM, DWORD);
+    BOOL (WINAPI *IsWow64Process)(HANDLE, BOOL *);
+    void (WINAPI *GetNativeSystemInfo)(SYSTEM_INFO *);
+    BOOL (WINAPI *DuplicateTokenEx)(HANDLE, DWORD, SECURITY_ATTRIBUTES *, SECURITY_IMPERSONATION_LEVEL, TOKEN_TYPE, HANDLE *);
+    BOOL (WINAPI *ConvertStringSidToSidA)(LPCSTR, PSID *);
+    BOOL (WINAPI *SetTokenInformation)(HANDLE, TOKEN_INFORMATION_CLASS, void *, DWORD);
+    BOOL (WINAPI *GetTokenInformation)(HANDLE, TOKEN_INFORMATION_CLASS, void *, DWORD, PDWORD);
+    BOOL (WINAPI *CreateProcessAsUserA)(HANDLE, LPCSTR, LPSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, void *, LPCSTR, LPSTARTUPINFOA, LPPROCESS_INFORMATION);
+    BOOL (WINAPI *CreateProcessAsUserW)(HANDLE, LPCWSTR, LPWSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES, BOOL, DWORD, void *, LPCWSTR, LPSTARTUPINFOW, LPPROCESS_INFORMATION);
+    BOOL (WINAPI *LookupAccountSidA)(LPCSTR,PSID,LPSTR,LPDWORD,LPSTR,LPDWORD,PSID_NAME_USE);
+    BOOL (WINAPI *LookupAccountNameA)(LPCSTR,LPCSTR,PSID,LPDWORD,LPSTR,LPDWORD,PSID_NAME_USE);
+    BOOL (WINAPI *GetUserNameExA)(EXTENDED_NAME_FORMAT, LPSTR, PULONG);
+    BOOL (WINAPI *GetUserNameExW)(EXTENDED_NAME_FORMAT, LPWSTR, PULONG);
+    BOOL (WINAPI *SwitchDesktop)(HDESK);
+    HDESK (WINAPI *OpenDesktopA)(LPTSTR, DWORD, BOOL, ACCESS_MASK);
+    BOOL (WINAPI *CloseDesktop)(HDESK);
+    BOOL (WINAPI *SetProcessShutdownParameters)(DWORD, DWORD);
+    HANDLE (WINAPI *RegisterEventSourceW)(LPCWSTR, LPCWSTR);
+    BOOL (WINAPI *ReportEventW)(HANDLE, WORD, WORD, DWORD, PSID, WORD, DWORD, LPCWSTR *, LPVOID);
+    BOOL (WINAPI *DeregisterEventSource)(HANDLE);
+    BOOL (WINAPI *Wow64DisableWow64FsRedirection)(void **);
+    BOOLEAN (WINAPI *Wow64EnableWow64FsRedirection)(BOOLEAN);
+    BOOL (WINAPI *Wow64RevertWow64FsRedirection)(void *);
+    BOOL (WINAPI *GetFileInformationByHandle)(HANDLE, LPBY_HANDLE_FILE_INFORMATION);
+    HANDLE (WINAPI *GetProcessHeap)();
+    BOOL (WINAPI *MiniDumpWriteDump)(HANDLE, DWORD, HANDLE, MINIDUMP_TYPE,
+        PMINIDUMP_EXCEPTION_INFORMATION, PMINIDUMP_USER_STREAM_INFORMATION,
+        PMINIDUMP_CALLBACK_INFORMATION);
+    BOOL (WINAPI *AllocateLocallyUniqueId)(PLUID);
+    NTSTATUS (NTAPI *LsaConnectUntrusted)(PHANDLE);
+    NTSTATUS (NTAPI *LsaLookupAuthenticationPackage)(HANDLE, PLSA_STRING, PULONG);
+    NTSTATUS (NTAPI *LsaLogonUser)(HANDLE, PLSA_STRING, SECURITY_LOGON_TYPE, ULONG,
+        PVOID, ULONG, PTOKEN_GROUPS, PTOKEN_SOURCE, PVOID, PULONG, PLUID, PHANDLE,
+        PQUOTA_LIMITS, PNTSTATUS);
+    NTSTATUS (NTAPI *LsaDeregisterLogonProcess)(HANDLE);
+    NTSTATUS (NTAPI *LsaFreeReturnBuffer)(PVOID);
+    DWORD (WINAPI *WcmQueryProperty)(const GUID *, LPCWSTR, MS_WCM_PROPERTY, PVOID, PDWORD, PBYTE *);
+    DWORD (WINAPI *WcmSetProperty)(const GUID *, LPCWSTR, MS_WCM_PROPERTY, PVOID, DWORD, const BYTE *);
+    void (WINAPI *WcmFreeMemory)(PVOID);
+    DWORD (WINAPI *WcmGetProfileList)(PVOID, MS_WCM_PROFILE_INFO_LIST **ppProfileList);
+    DWORD (WINAPI *SetNamedSecurityInfoW)(LPWSTR, UINT, SECURITY_INFORMATION, PSID, PSID, PACL, PACL);
+    BOOL (WINAPI *AddAccessAllowedAceEx)(PACL, DWORD, DWORD, DWORD, PSID);
+    HRESULT (WINAPI *DwmIsCompositionEnabled)(BOOL *);
+    BOOL (WINAPI *GetComputerNameExW)(COMPUTER_NAME_FORMAT, LPWSTR, LPDWORD);
+    LONG (WINAPI *RegLoadKeyW)(HKEY, LPCWSTR, LPCWSTR);
+    LONG (WINAPI *RegUnLoadKeyW)(HKEY, LPCWSTR);
 } NT_API;
 
 typedef struct MS_EVENTLOG
 {
-	HANDLE hEventLog;
+    HANDLE hEventLog;
 } MS_EVENTLOG;
 
 extern NETWORK_WIN32_FUNCTIONS *w32net;
 
 typedef struct MS_USERMODE_SVC_PULSE_THREAD_PARAM
 {
-	void *hWnd;
-	void *GlobalPulse;
-	volatile bool Halt;
+    void *hWnd;
+    void *GlobalPulse;
+    volatile bool Halt;
 } MS_USERMODE_SVC_PULSE_THREAD_PARAM;
 
-#endif	// MICROSOFT_C
+#endif    // MICROSOFT_C
 
 // Structure to suppress the warning message
 typedef struct NO_WARNING
 {
-	DWORD ThreadId;
-	THREAD *NoWarningThread;
-	EVENT *HaltEvent;
-	volatile bool Halt;
-	wchar_t *SoundFileName;
-	UINT64 StartTimer;
-	UINT64 StartTick;
+    DWORD ThreadId;
+    THREAD *NoWarningThread;
+    EVENT *HaltEvent;
+    volatile bool Halt;
+    wchar_t *SoundFileName;
+    UINT64 StartTimer;
+    UINT64 StartTick;
 } NO_WARNING;
 
 // ID of the root key
-#define	REG_CLASSES_ROOT		0	// HKEY_CLASSES_ROOT
-#define	REG_LOCAL_MACHINE		1	// HKEY_LOCAL_MACHINE
-#define	REG_CURRENT_USER		2	// HKEY_CURRENT_USER
-#define	REG_USERS				3	// HKEY_USERS
+#define    REG_CLASSES_ROOT        0    // HKEY_CLASSES_ROOT
+#define    REG_LOCAL_MACHINE        1    // HKEY_LOCAL_MACHINE
+#define    REG_CURRENT_USER        2    // HKEY_CURRENT_USER
+#define    REG_USERS                3    // HKEY_USERS
 
 // Service Functions
 typedef void (SERVICE_FUNCTION)();
@@ -533,104 +533,104 @@ typedef void (SERVICE_FUNCTION)();
 // Process list item
 typedef struct MS_PROCESS
 {
-	char ExeFilename[MAX_PATH];		// EXE file name
-	wchar_t ExeFilenameW[MAX_PATH];	// EXE file name (Unicode)
-	UINT ProcessId;					// Process ID
+    char ExeFilename[MAX_PATH];        // EXE file name
+    wchar_t ExeFilenameW[MAX_PATH];    // EXE file name (Unicode)
+    UINT ProcessId;                    // Process ID
 } MS_PROCESS;
 
-#define	MAX_MS_ADAPTER_IP_ADDRESS	64
+#define    MAX_MS_ADAPTER_IP_ADDRESS    64
 
 // Network adapter
 typedef struct MS_ADAPTER
 {
-	char Title[MAX_PATH];			// Display name
-	wchar_t TitleW[MAX_PATH];		// Display Name (Unicode)
-	UINT Index;						// Index
-	UINT Type;						// Type
-	UINT Status;					// Status
-	UINT Mtu;						// MTU
-	UINT Speed;						// Speed
-	UINT AddressSize;				// Address size
-	UCHAR Address[8];				// Address
-	UINT64 RecvBytes;				// Number of received bytes
-	UINT64 RecvPacketsBroadcast;	// Number of broadcast packets received
-	UINT64 RecvPacketsUnicast;		// Number of unicast packets received
-	UINT64 SendBytes;				// Number of bytes sent
-	UINT64 SendPacketsBroadcast;	// Number of sent broadcast packets
-	UINT64 SendPacketsUnicast;		// Number of sent unicast packets
-	bool Info;						// Whether there is detailed information
-	char Guid[MAX_SIZE];			// GUID
-	UINT NumIpAddress;				// The number of IP addresses
-	IP IpAddresses[MAX_MS_ADAPTER_IP_ADDRESS];	// IP address
-	IP SubnetMasks[MAX_MS_ADAPTER_IP_ADDRESS];	// Subnet mask
-	UINT NumGateway;				// The number of the gateway
-	IP Gateways[MAX_MS_ADAPTER_IP_ADDRESS];	// Gateway
-	bool UseDhcp;					// Using DHCP flag
-	IP DhcpServer;					// DHCP Server
-	UINT64 DhcpLeaseStart;			// DHCP lease start date and time
-	UINT64 DhcpLeaseExpires;		// DHCP lease expiration date and time
-	bool UseWins;					// WINS use flag
-	IP PrimaryWinsServer;			// Primary WINS server
-	IP SecondaryWinsServer;			// Secondary WINS server
-	bool IsWireless;				// Whether wireless
-	bool IsNotEthernetLan;			// Whether It isn't a Ethernet LAN
+    char Title[MAX_PATH];            // Display name
+    wchar_t TitleW[MAX_PATH];        // Display Name (Unicode)
+    UINT Index;                        // Index
+    UINT Type;                        // Type
+    UINT Status;                    // Status
+    UINT Mtu;                        // MTU
+    UINT Speed;                        // Speed
+    UINT AddressSize;                // Address size
+    UCHAR Address[8];                // Address
+    UINT64 RecvBytes;                // Number of received bytes
+    UINT64 RecvPacketsBroadcast;    // Number of broadcast packets received
+    UINT64 RecvPacketsUnicast;        // Number of unicast packets received
+    UINT64 SendBytes;                // Number of bytes sent
+    UINT64 SendPacketsBroadcast;    // Number of sent broadcast packets
+    UINT64 SendPacketsUnicast;        // Number of sent unicast packets
+    bool Info;                        // Whether there is detailed information
+    char Guid[MAX_SIZE];            // GUID
+    UINT NumIpAddress;                // The number of IP addresses
+    IP IpAddresses[MAX_MS_ADAPTER_IP_ADDRESS];    // IP address
+    IP SubnetMasks[MAX_MS_ADAPTER_IP_ADDRESS];    // Subnet mask
+    UINT NumGateway;                // The number of the gateway
+    IP Gateways[MAX_MS_ADAPTER_IP_ADDRESS];    // Gateway
+    bool UseDhcp;                    // Using DHCP flag
+    IP DhcpServer;                    // DHCP Server
+    UINT64 DhcpLeaseStart;            // DHCP lease start date and time
+    UINT64 DhcpLeaseExpires;        // DHCP lease expiration date and time
+    bool UseWins;                    // WINS use flag
+    IP PrimaryWinsServer;            // Primary WINS server
+    IP SecondaryWinsServer;            // Secondary WINS server
+    bool IsWireless;                // Whether wireless
+    bool IsNotEthernetLan;            // Whether It isn't a Ethernet LAN
 } MS_ADAPTER;
 
 // Network adapter list
 typedef struct MS_ADAPTER_LIST
 {
-	UINT Num;						// Count
-	MS_ADAPTER **Adapters;			// Content
+    UINT Num;                        // Count
+    MS_ADAPTER **Adapters;            // Content
 } MS_ADAPTER_LIST;
 
 typedef struct MS_ISLOCKED
 {
-	HWND hWnd;
-	THREAD *Thread;
-	volatile bool IsLockedFlag;
+    HWND hWnd;
+    THREAD *Thread;
+    volatile bool IsLockedFlag;
 } MS_ISLOCKED;
 
 // TCP setting
 typedef struct MS_TCP
 {
-	UINT RecvWindowSize;			// Receive window size
-	UINT SendWindowSize;			// Send window size
+    UINT RecvWindowSize;            // Receive window size
+    UINT SendWindowSize;            // Send window size
 } MS_TCP;
 
 // Sleep prevention
 typedef struct MS_NOSLEEP
 {
-	THREAD *Thread;					// Thread
-	EVENT *HaltEvent;				// Halting event
-	volatile bool Halt;				// Halting flag
-	bool NoScreenSaver;				// Prevent Screensaver
+    THREAD *Thread;                    // Thread
+    EVENT *HaltEvent;                // Halting event
+    volatile bool Halt;                // Halting flag
+    bool NoScreenSaver;                // Prevent Screensaver
 
-	// Following is for Windows Vista
-	wchar_t ScreenSaveActive[MAX_PATH];
-	wchar_t SCRNSAVE_EXE[MAX_PATH];
+    // Following is for Windows Vista
+    wchar_t ScreenSaveActive[MAX_PATH];
+    wchar_t SCRNSAVE_EXE[MAX_PATH];
 } MS_NOSLEEP;
 
 // Child window enumeration
 typedef struct ENUM_CHILD_WINDOW_PARAM
 {
-	LIST *o;
-	bool no_recursion;
-	bool include_ipcontrol;
+    LIST *o;
+    bool no_recursion;
+    bool include_ipcontrol;
 } ENUM_CHILD_WINDOW_PARAM;
 
 // Driver version information
 typedef struct MS_DRIVER_VER
 {
-	UINT Year, Month, Day;
-	UINT Major, Minor, Build;
+    UINT Year, Month, Day;
+    UINT Major, Minor, Build;
 } MS_DRIVER_VER;
 
 // Suspend handler
 typedef struct MS_SUSPEND_HANDLER
 {
-	HWND hWnd;
-	THREAD *Thread;
-	volatile bool AboutToClose;
+    HWND hWnd;
+    THREAD *Thread;
+    volatile bool AboutToClose;
 } MS_SUSPEND_HANDLER;
 
 
@@ -1170,7 +1170,7 @@ void MsProcLeaveSuspend();
 UINT64 MsGetSuspendModeBeginTick();
 
 // Inner functions
-#ifdef	MICROSOFT_C
+#ifdef    MICROSOFT_C
 
 LONG CALLBACK MsExceptionHandler(struct _EXCEPTION_POINTERS *ExceptionInfo);
 HKEY MsGetRootKeyFromInt(UINT root);
@@ -1209,9 +1209,9 @@ void MsSuspendHandlerThreadProc(THREAD *thread, void *param);
 
 
 
-#endif	// MICROSOFT_C
+#endif    // MICROSOFT_C
 
-#endif	// MICROSOFT_H
+#endif    // MICROSOFT_H
 
-#endif	// OS_WIN32
+#endif    // OS_WIN32
 
